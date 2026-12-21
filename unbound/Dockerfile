@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM dhi.io/alpine-base:3.24-dev@sha256:bb33817809b675cd6da270279be956c9fc2c1471bc0b5b2a84ece82d93b6a39d AS build
+FROM dhi.io/alpine-base:3.24-dev@sha256:365f091b7e35dbbb30e9c4c4c88a19994ad1d35a6235442053bb765aa343d5a7 AS build
 # 3.24-dev
 
 RUN apk --no-cache add \
@@ -8,7 +8,7 @@ RUN apk --no-cache add \
     unbound \
     && test -s /usr/share/dnssec-root/trusted-key.key
 
-FROM dhi.io/alpine-base:3.24@sha256:32e94d5fda692447a1ca48ff8910e5be4657053ba74744cd6b0cf6ed816c6cbf
+FROM dhi.io/alpine-base:3.24@sha256:d52e3f5c2588747569a9bc35eb90db50d06c72277f424a904ed7445e4ecacb7b
 # 3.24
 
 COPY --from=build /usr/lib/ /usr/lib/
